@@ -1,0 +1,9 @@
+[
+  {"id":"Q1","title":"어떤 이동수단을 가장 많이 이용하나요?","choices":[{"value":"walk","label":"도보"},{"value":"bike","label":"자전거"},{"value":"bus","label":"대중교통"},{"value":"car","label":"자동차"}]},
+  {"id":"Q2","title":"오늘 식사는 몇 끼를 했나요?","choices":[{"value":"none","label":"없음"},{"value":"one","label":"한 끼"},{"value":"two","label":"두 끼"},{"value":"three","label":"세 끼"}]},
+  {"id":"Q3","title":"카페에서 텀블러를 사용했나요?","choices":[{"value":"tumbler","label":"텀블러 사용"},{"value":"disposable","label":"일회용 컵 사용"}]},
+  {"id":"Q4","title":"오늘 옷이나 물건을 몇 개 구매했나요?","choices":[{"value":"zero","label":"구매하지 않음"},{"value":"one","label":"1개"},{"value":"two","label":"2개"},{"value":"many","label":"3개 이상"}]},
+  {"id":"Q5","title":"오늘 디지털 기기를 얼마나 사용했나요?","choices":[{"value":"under_one_hour","label":"1시간 미만"},{"value":"one_to_three","label":"1~3시간"},{"value":"over_three","label":"3시간 이상"}]},
+  {"id":"Q6","title":"오늘 난방은 어느 정도 사용했나요?","choices":[{"value":"none","label":"사용하지 않음"},{"value":"little","label":"약간 사용"},{"value":"moderate","label":"보통"},{"value":"much","label":"많이 사용"}]},
+  {"id":"Q7","title":"쇼핑할 때 어떤 방식으로 가방을 준비하나요?","choices":[{"value":"reusable_bag","label":"재사용 가방"},{"value":"plastic_bag","label":"비닐봉투"},{"value":"paper_bag","label":"종이봉투"},{"value":"no_purchase","label":"구매하지 않음"}]}
+]

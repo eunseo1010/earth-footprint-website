@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth, After? · 결과</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Khand:wght@700&family=Inria+Serif:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+</head>
+<body class="result-page level-{{ level }}">
+  <main>
+    <section class="hero-section">
+      <div class="hero-copy">
+        <p class="hero-condition">{{ content.condition }}</p>
+        <h1 class="hero-title">{{ movie.title.split(' ')[0] }}{% if movie.title != movie.title.split(' ')[0] %}<br><span>{{ ' '.join(movie.title.split(' ')[1:]) }}</span>{% endif %}</h1>
+        <p class="hero-description">{{ content.description }}</p>
+        <a class="hero-button" href="#change">자세히 확인해보기 <span>↓</span></a>
+      </div>
+      <img class="hero-object" src="{{ url_for('static', filename=content.upper_image) }}" alt="">
+    </section>
+
+    <section class="future-section">
+      <img class="future-middle" src="{{ url_for('static', filename=content.middle_image) }}" alt="">
+      <div class="future-frame">
+        <img class="future-image" src="{{ url_for('static', filename=movie.image) }}" alt="{{ movie.film }}">
+        <div class="future-copy">
+          <p class="future-head">당신의 미래는 <em>{{ movie.film }}</em>과 같아요.</p>
+          <p class="future-detail">{{ content.future_description }}</p>
+        </div>
+      </div>
+      <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+    </section>
+
+    <section class="footprint-section">
+      <p class="section-kicker">MY CARBON FOOTPRINT</p>
+      <h2>나의 탄소 발자국</h2>
+      <p class="section-description">오늘 하루, 어떤 행동이 가장 많은 탄소를 만들었을까요?</p>
+      <div class="cards">
+        {% for card in cards %}
+        <article class="footprint-card">
+          <div class="card-icon icon-{{ card.icon }}" aria-hidden="true">
+            {% if card.icon == 'transport' %}<svg viewBox="0 0 48 48"><path d="M12 29V16h24v13M9 29h30v7H9zM14 36v5M34 36v5M16 22h16M15 29l3-5h12l3 5"/></svg>
+            {% elif card.icon == 'food' %}<svg viewBox="0 0 48 48"><path d="M15 8v13M11 8v8c0 4 8 4 8 0V8M15 21v19M31 8c-5 7-5 16 0 21v11M31 8v21"/></svg>
+            {% elif card.icon == 'consumption' %}<svg viewBox="0 0 48 48"><path d="M9 17h30l-2 19H11zM17 17c0-5 3-8 7-8s7 3 7 8M15 24h18"/></svg>
+            {% else %}<svg viewBox="0 0 48 48"><path d="M24 9v16M15 12a15 15 0 1 0 18 0M24 24v12"/></svg>{% endif %}
+          </div>
+          <h3>{{ card.number }} - {{ card.title }}</h3>
+          <p class="card-description">{{ card.description }}</p>
+          <div class="emission"><span>배출량</span><strong>{{ '%.2f'|format(card.value) }} kg CO₂e</strong></div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="change-section" id="change">
+      <img class="change-decoration change-decoration-one" src="{{ url_for('static', filename=content.upper_image) }}" alt="">
+      <img class="change-decoration change-decoration-two" src="{{ url_for('static', filename=content.middle_image) }}" alt="">
+      <div class="change-heading">
+        <p class="section-kicker">FOR A BETTER TOMORROW</p>
+        <h2>MAKE A CHANGE</h2>
+        <p>작은 선택으로 미래를 바꿔보세요.</p>
+      </div>
+      <div class="tips">
+        {% for tip in tips %}
+        <article class="tip-card">
+          <h3><span>{{ tip.number }}</span>{{ tip.title }}</h3>
+          <p>{{ tip.description }}</p>
+          <div class="tip-saving">{{ tip.saving }}</div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>
