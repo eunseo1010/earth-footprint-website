@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth, After?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Khand:wght@700&family=Inria+Serif:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="home">
+  <main class="home-shell">
+    <p class="home-kicker">EARTH CONDITION</p>
+    <h1><span>The Hills</span><br><strong>Are Alive</strong></h1>
+    <p class="home-copy">지금의 생활이 계속되면, 이런 미래를 만날 수 있어요.</p>
+    <a class="home-button" href="{{ url_for('question') }}">지금의 탄소 배출하기 <span>→</span></a>
+  </main>
+  <img class="home-plant" src="{{ url_for('static', filename='images/upperimages/Level1_object.png') }}" alt="">
+</body>
+</html>

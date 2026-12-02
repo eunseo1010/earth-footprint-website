@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth, After? · 질문</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Khand:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/question.css') }}">
+  <script src="{{ url_for('static', filename='js/question.js') }}" defer></script>
+</head>
+<body>
+  <header class="question-header">
+    <a href="{{ url_for('index') }}" class="brand"><span>●</span> Earth, After?</a>
+    <span id="progress">01 / 07</span>
+  </header>
+  <main class="question-layout">
+    <aside class="question-card">
+      <p class="caption">YOUR DAILY FOOTPRINT</p>
+      <p class="question-number" id="question-number">Question 01</p>
+      <h1 id="question-title"></h1>
+      <div class="card-bottom">
+        <span>나의 일상, 지구의 내일</span>
+        <div class="track"><div id="bar"></div></div>
+      </div>
+    </aside>
+    <section class="answers">
+      <p class="eyebrow">오늘의 선택을 알려주세요</p>
+      <h2>작은 선택이 만드는 변화</h2>
+      <div id="choices" role="group"></div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <nav>
+        <button id="prev" type="button">← 이전 질문</button>
+        <button id="next" type="button">다음 질문 →</button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
