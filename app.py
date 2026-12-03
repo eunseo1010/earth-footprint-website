@@ -21,7 +21,7 @@ LEVEL_CONTENT = {
         ],
     },
     2: {
-        "condition": "EARTH CONDITION * 02 FAIR",
+        "condition": "EARTH CONDITION * 02 STABLE",
         "color": "#9C9A45",
         "upper_image": "images/upperimages/Level2_object.png",
         "middle_image": "images/middleimages/Level2_backimage.png.png",
@@ -34,37 +34,37 @@ LEVEL_CONTENT = {
         ],
     },
     3: {
-        "condition": "EARTH CONDITION * 03 WATCH",
-        "color": "#A1A84F",
+        "condition": "EARTH CONDITION * 03 CHANGING",
+        "color": "#000000",
         "upper_image": "images/upperimages/Level3_object.png.png",
         "middle_image": "images/middleimages/Level3_backimage.png.png",
         "accent_text": "Want To Live",
-        "description": "지금의 생활이 이어진다면, 지구의 모습도 바뀔 수 있어요.",
-        "future_description": "당신의 미래는 기술과 인간의 선택이 시험받는 곳입니다.",
+        "description": "지금보다 조금 더 달라진 선택이 필요한 시점이에요.",
+        "future_description": "인류가 태어난 지구가 더 이상 안전한 보금자리가 아니게 된다면, 우리는 어디로 가야 할까요?",
         "movies": [
             {"title": "I Don’t Want To Survive I Want To Live", "film": "WALL-E", "image": "images/movies/Level 3.jpg"},
-            {"title": "Mankind Was", "film": "Interstellar", "image": "images/movies/Level 3-1.jpg"},
+            {"title": "Mankind Was Born On Earth", "film": "Interstellar", "image": "images/movies/Level 3-1.jpg"},
         ],
     },
     4: {
         "condition": "EARTH CONDITION * 04 WARNING",
-        "color": "#BE7A2D",
+        "color": "#000000",
         "upper_image": "images/upperimages/Level4_object.png",
         "middle_image": "images/middleimages/Level4_backimage.png.png",
         "accent_text": "Cannot Prevent",
-        "description": "지금의 생활이 계속된다면, 미래는 더 극한의 풍경이 될 수 있어요.",
-        "future_description": "당신의 미래는 기후 변화의 경고를 직접 마주하는 곳입니다.",
+        "description": "지금의 생활이 계속된다면, 미래의 환경은 크게 달라질 수 있어요.",
+        "future_description": "기후의 변화가 도시를 덮치는 거대한 재난으로 모습을 드러내기 시작했습니다.",
         "movies": [
-            {"title": "We Cannot Prevent", "film": "2012", "image": "images/movies/Level 4.jpg"},
+            {"title": "We Cannot Prevent The Coming Destruction", "film": "2012", "image": "images/movies/Level 4.jpg"},
             {"title": "We’ll Be In A New Ice Age", "film": "The Day After Tomorrow", "image": "images/movies/Level 4-1.jpg"},
         ],
     },
     5: {
         "condition": "EARTH CONDITION * 05 CRITICAL",
-        "color": "#C34B3A",
+        "color": "#000000",
         "upper_image": "images/upperimages/Level5_object.png",
         "middle_image": "images/middleimages/Level5_backimage.png.png",
-        "accent_text": "Witness ME",
+        "accent_text": "ME",
         "description": "지금의 생활을 바꾸면, 가장 어려운 미래도 멈출 수 있어요.",
         "future_description": "당신의 미래는 한 사람의 작은 선택이 바꿀 수 있습니다.",
         "movies": [
@@ -89,7 +89,7 @@ TIPS = [
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("main.html")
 
 @app.route("/question")
 def question():
@@ -99,7 +99,8 @@ def question():
 def submit():
     payload = request.get_json(silent=True)
     answers = payload.get("answers") if payload else None
-    if not answers:
+
+    if not isinstance(answers, dict) or not answers:
         return jsonify({"ok": False, "error": "답변이 없습니다."}), 400
 
     required = {f"Q{i}" for i in range(1, 8)}
@@ -107,9 +108,12 @@ def submit():
         return jsonify({"ok": False, "error": "7개 문항에 모두 답변해야 합니다."}), 400
 
     result = calculate_result(answers)
+
     level = max(1, min(5, int(result["level"])))
     result["level"] = level
+
     session["result"] = result
+
     return jsonify({"ok": True, "redirect": url_for("result")})
 
 @app.route("/result")
