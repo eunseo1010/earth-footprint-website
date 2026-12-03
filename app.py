@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session, jsonify
+from flask import Flask, render_template, request, redirect, url_for, session, jsonify, send_from_directory
 import random
 
 from data.main import calculate_result
@@ -142,6 +142,17 @@ def result():
         cards=cards,
         tips=TIPS,
     )
+
+
+@app.route("/feature/earth")
+@app.route("/feature/earth/")
+def feature_earth():
+    return send_from_directory("dist", "index.html")
+
+
+@app.route("/feature/earth/<path:filename>")
+def feature_earth_static(filename):
+    return send_from_directory("dist", filename)
 
 if __name__ == "__main__":
     app.run(debug=True)

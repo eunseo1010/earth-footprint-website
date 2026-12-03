@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  base: '/feature/earth/',
   server: {
     host: '0.0.0.0',
   },
