@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Three.js로 구현한 푸른 지구의 3D 시각화"
+    />
+    <title>Carbon Earth</title>
+    <script type="module" crossorigin src="/feature/earth/assets/index-o8Cw6naZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/feature/earth/assets/index-DXleu6lx.css">
+  </head>
+  <body>
+    <main id="app" aria-label="3D 지구와 탄소 점수">
+      <div id="earth-container"></div>
+      <div class="object-tooltip" id="object-tooltip" role="tooltip" hidden></div>
+      <aside
+        class="object-information"
+        id="object-information"
+        aria-labelledby="object-information-title"
+        aria-live="polite"
+        hidden
+      >
+        <div class="object-information__header">
+          <span class="object-information__eyebrow">ENVIRONMENT GUIDE</span>
+          <button
+            class="object-information__close"
+            id="object-information-close"
+            type="button"
+            aria-label="환경 설명창 닫기"
+          >
+            &times;
+          </button>
+        </div>
+        <h2 id="object-information-title"></h2>
+        <section class="object-information__section">
+          <h3>환경에 미치는 영향</h3>
+          <p id="object-impact"></p>
+        </section>
+        <section class="object-information__section">
+          <h3>탄소 배출과의 관계</h3>
+          <p id="object-carbon-relation"></p>
+        </section>
+        <section class="object-information__section">
+          <h3>환경을 개선하는 방법</h3>
+          <p id="object-improvement"></p>
+        </section>
+      </aside>
+      <aside class="carbon-panel" aria-label="탄소 점수 조절">
+        <div class="carbon-panel__heading">
+          <span class="carbon-panel__eyebrow">CARBON INDEX</span>
+          <h1>탄소 점수</h1>
+        </div>
+        <output class="carbon-score" id="carbon-score" for="carbon-slider" aria-live="polite">
+          <span class="carbon-score__value">50</span>
+          <span class="carbon-score__unit">/ 100</span>
+        </output>
+        <div class="carbon-status" id="carbon-status" data-level="change" aria-live="polite">
+          환경 변화
+        </div>
+        <button
+          class="carbon-reset"
+          id="carbon-reset"
+          type="button"
+          aria-label="탄소 점수를 초기값 50점으로 되돌리기"
+        >
+          초기화 · 50
+        </button>
+        <div class="carbon-control">
+          <span class="carbon-control__label">심각</span>
+          <div class="carbon-track">
+            <input
+              id="carbon-slider"
+              class="carbon-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              step="1"
+              aria-label="탄소 점수"
+              aria-valuetext="50점, 환경 변화"
+            />
+            <div class="carbon-scale" aria-hidden="true">
+              <span>100</span>
+              <span>75</span>
+              <span>50</span>
+              <span>25</span>
+              <span>0</span>
+            </div>
+          </div>
+          <span class="carbon-control__label">청정</span>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
